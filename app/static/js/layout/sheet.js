@@ -99,6 +99,9 @@ function initBottomSheet() {
   panel.addEventListener('touchstart', e => {
     if (!window.matchMedia('(max-width: 800px)').matches || e.touches.length !== 1) return;
     if (e.target.closest('#panel-handle')) return;  // pegangan punya penanganan sendiri
+    // Daftar pilihan (kategori, provinsi, negara, saran wilayah) punya guliran sendiri: usapan di sana
+    // menggulir daftarnya, bukan menarik panel
+    if (e.target.closest('.combo-list, .prop-suggest')) { swipe = null; return; }
     const t = e.touches[0];
     swipe = { x: t.clientX, y: t.clientY, from: panel.dataset.sheet, start: getCurrentTranslateY(),
               section: e.target.closest('.panel-section'), mode: null };

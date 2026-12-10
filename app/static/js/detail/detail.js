@@ -115,12 +115,8 @@ function renderDetail(qid) {
 
   const backToResults = () => { mapShowShape(null); showSection('hasil'); revealCurrentItem(); };
   el.querySelector('#btn-kembali-detail')?.addEventListener('click', backToResults);
-  el.querySelector('#btn-prev')?.addEventListener('click', () => {
-    if (State.currentIndex > 0) openDetail(State.currentIndex - 1);
-  });
-  el.querySelector('#btn-next')?.addEventListener('click', () => {
-    if (State.currentIndex < State.visibleIds.length - 1) openDetail(State.currentIndex + 1);
-  });
+  el.querySelector('#btn-prev')?.addEventListener('click', () => stepDetail(-1));
+  el.querySelector('#btn-next')?.addEventListener('click', () => stepDetail(1));
 
   el.querySelector('.js-lightbox-trigger')
     ?.addEventListener('click', () => openLightbox(r.imageFilename));
@@ -196,10 +192,29 @@ async function loadExcerpt(qid) {
   } catch (_) {}
 }
 
+/** Butir sebelumnya (-1) / berikutnya (1) di daftar; berputar: dari yang pertama mundur ke yang terakhir. */
+function stepDetail(delta) {
+  const n = State.visibleIds.length;
+  if (State.currentIndex < 0 || n < 2) return;
+  openDetail((State.currentIndex + delta + n) % n);
+}
+
 function updateDetailNav() {
-  const i = State.currentIndex;
-  if ($('btn-prev')) $('btn-prev').disabled = i <= 0;
-  if ($('btn-next')) $('btn-next').disabled = i >= State.visibleIds.length - 1;
+  const single = State.visibleIds.length < 2;
+  if ($('btn-prev')) $('btn-prev').disabled = single;
+  if ($('btn-next')) $('btn-next').disabled = single;
+}
+
+/** Panah ← → di keyboard = sebelumnya / berikutnya, kecuali saat mengetik atau ada jendela yang terbuka. */
+function initDetailKeys() {
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (_activeSection !== 'detail' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+    if (document.querySelector('.upload-modal-overlay:not(.hidden), .dialog-overlay:not(.hidden), .lightbox-overlay:not(.hidden)')) return;
+    e.preventDefault();
+    stepDetail(e.key === 'ArrowLeft' ? -1 : 1);
+  });
 }
 
 // ---------------------------------------------------------------------------

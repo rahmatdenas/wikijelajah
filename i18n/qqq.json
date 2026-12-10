@@ -487,7 +487,6 @@
 	"value-too-long": "Validation error.\n\nParameters:\n* $1 – maximum length",
 	"value-bad-datatype": "Validation error.\n\nParameters:\n* $1 – data type name",
 	"map-attribution": "Start of the map attribution, followed by \"© OSM contributors\".\n{{Identical|Map}}",
-	"map-legend-photo": "Map legend: marker colour of items with a photo.",
 	"nav-help": "Top navigation button that opens the short usage guide.",
 	"nav-feedback": "Top navigation link to the feedback form.",
 	"nav-feedback-title": "Tooltip of the feedback link in the top navigation.",
@@ -619,5 +618,9 @@
 	"toast-saved": "Confirmation after saving a value. $1 = attribute name, $2 = item name.",
 	"toast-view-edit": "Link in the save confirmation to the edit (diff) on Wikidata.",
 	"footer-source": "Footer link to the source code repository.",
-	"footer-license": "Footer link to the software license."
+	"footer-license": "Footer link to the software license.",
+	"share-button": "Tooltip of the share button in the results panel.",
+	"share-text": "Text shared together with the link of the current search. $1 = category, $2 = region.",
+	"share-copied": "Notification after the search link was copied (when the device has no share menu).",
+	"share-copy-failed": "Error notification when copying the search link failed."
 }

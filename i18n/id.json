@@ -487,7 +487,6 @@
 	"value-too-long": "Teks terlalu panjang (maks. $1 karakter)",
 	"value-bad-datatype": "Tipe data \"$1\" belum didukung",
 	"map-attribution": "Peta",
-	"map-legend-photo": "Ada foto",
 	"nav-help": "Panduan",
 	"nav-feedback": "Nilai Kami",
 	"nav-feedback-title": "Beri penilaian dan masukan tentang WikiJelajah (membuka formulir di tab baru)",
@@ -510,7 +509,7 @@
 	"guide-term-attribute-def": "Keterangan sebuah butir, misalnya tahun didirikan atau laman resmi.",
 	"guide-start": "Mulai menjelajah",
 	"explore-title": "Jelajahi data Wikidata di peta",
-	"explore-intro": "Pilih wilayah dan kategori (tempat, peristiwa, karya, dan lainnya), lalu lihat sebarannya di peta.",
+	"explore-intro": "Pilih kategori (tempat, peristiwa, karya, dan lainnya) dan wilayah, lalu lihat sebarannya di peta.",
 	"explore-last-results": "Kembali ke hasil: $1 ({{formatnum:$2}})",
 	"region-opt-province": "Provinsi",
 	"region-opt-all": "Seluruh Indonesia",
@@ -619,5 +618,9 @@
 	"toast-saved": "$1 untuk \"$2\" berhasil disimpan ke Wikidata.",
 	"toast-view-edit": "Lihat suntingan",
 	"footer-source": "Kode sumber di GitHub",
-	"footer-license": "Lisensi MIT"
+	"footer-license": "Lisensi MIT",
+	"share-button": "Bagikan",
+	"share-text": "Jelajahi $1 di $2",
+	"share-copied": "Tautan disalin",
+	"share-copy-failed": "Tautan gagal disalin"
 }

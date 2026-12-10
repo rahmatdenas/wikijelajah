@@ -188,6 +188,7 @@ async function startSearch() {
   mapClear();
   resetHasilUI();
   updateFavoriteButton();
+  updateShareButton();
   showSection('hasil');
 
   // ===== CEK CACHE SESI =====

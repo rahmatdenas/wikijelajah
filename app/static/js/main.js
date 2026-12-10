@@ -119,6 +119,9 @@ document.addEventListener('DOMContentLoaded', () => {
     applyFilter();
   }));
 
+  // Detail: panah ← → di keyboard
+  initDetailKeys();
+
   // Lightbox
   $('lightbox-overlay')?.addEventListener('click', e => {
     if (!e.target.closest('.lightbox-content') || e.target.closest('.lightbox-close'))
@@ -136,6 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (APP_USER) fetchImagePropClasses(IMAGE_PROPS).catch(() => {});
   initLinkPhotoModal();
   initFavorites();
+  initShare();
   initExport();
 
   // Landing default; tautan yang membawa pencarian langsung dijalankan

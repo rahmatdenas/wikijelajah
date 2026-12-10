@@ -487,7 +487,6 @@
 	"value-too-long": "The text is too long (max. $1 characters)",
 	"value-bad-datatype": "The data type \"$1\" is not supported yet",
 	"map-attribution": "Map",
-	"map-legend-photo": "Has a photo",
 	"nav-help": "Guide",
 	"nav-feedback": "Rate us",
 	"nav-feedback-title": "Rate WikiJelajah and send feedback (opens a form in a new tab)",
@@ -510,7 +509,7 @@
 	"guide-term-attribute-def": "A piece of information about an item, for example the year founded or the official website.",
 	"guide-start": "Start exploring",
 	"explore-title": "Explore Wikidata on the map",
-	"explore-intro": "Pick a region and a category (places, events, works and more) and see where they are on the map.",
+	"explore-intro": "Pick a category (places, events, works and more) and a region and see where they are on the map.",
 	"explore-last-results": "Back to results: $1 ({{formatnum:$2}})",
 	"region-opt-province": "Province",
 	"region-opt-all": "All of Indonesia",
@@ -619,5 +618,9 @@
 	"toast-saved": "$1 for \"$2\" was saved to Wikidata.",
 	"toast-view-edit": "View edit",
 	"footer-source": "Source code on GitHub",
-	"footer-license": "MIT License"
+	"footer-license": "MIT License",
+	"share-button": "Share",
+	"share-text": "Explore $1 in $2",
+	"share-copied": "Link copied",
+	"share-copy-failed": "Could not copy the link"
 }

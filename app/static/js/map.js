@@ -5,9 +5,9 @@
    ========================================================================== */
 
 // Warna marker sesuai kondisi butir. Tambah kondisi baru di sini + di mapMarkerStatus().
+// Ada/tanpa foto tidak lagi dibedakan warna: peta sudah ikut tombol saringan Foto.
 const MARKER_WARNA = {
   default: { fill: 'var(--color-primary,#8a1414)', stroke: 'none' },
-  tanpaFoto: { fill: '#f5b800', stroke: '#8a6500' },
 };
 
 function _buildIcon({ fill, stroke }) {
@@ -29,12 +29,8 @@ const MAP_ICONS = Object.fromEntries(
   Object.entries(MARKER_WARNA).map(([status, warna]) => [status, _buildIcon(warna)])
 );
 
-/**
- * Status marker dari record. imageFilename: undefined = media belum dimuat
- * (tetap warna default), null = sudah dimuat dan tidak ada foto.
- */
+/** Status marker dari record (kunci MARKER_WARNA). */
 function mapMarkerStatus(record) {
-  if (record.imageFilename === null) return 'tanpaFoto';
   return 'default';
 }
 
@@ -95,17 +91,6 @@ function mapInit(onMarkerClick) {
     return el;
   };
   logo.addTo(_map);
-
-  // Keterangan warna marker
-  const legenda = L.control({ position: 'topleft' });
-  legenda.onAdd = () => {
-    const el = L.DomUtil.create('div', 'map-legend');
-    el.innerHTML = `
-      <span class="map-legend-item"><i style="background:${MARKER_WARNA.default.fill}"></i>${escHtml(msg('map-legend-photo'))}</span>
-      <span class="map-legend-item"><i style="background:${MARKER_WARNA.tanpaFoto.fill}"></i>${escHtml(msg('detail-no-photo'))}</span>`;
-    return el;
-  };
-  legenda.addTo(_map);
 
   // Cluster
   _cluster = L.markerClusterGroup({
