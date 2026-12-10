@@ -96,6 +96,10 @@
   .top-nav-menu-user { display: block; }
 
   .detail-data-row { grid-template-columns: 1fr; gap: 2px; }
+
+  /* Tombol filter: rapatkan agar "Tanpa artikel 1.234 · Tanpa foto 1.234" tetap muat; bila tidak, turun baris */
+  .segmented { gap: 4px; flex-wrap: wrap; }
+  .segmented-btn { padding: 2px 6px; gap: 4px; }
 }
 
 /* HP sangat sempit (≤360px): rapatkan tepi & buang panah tombol bahasa */
